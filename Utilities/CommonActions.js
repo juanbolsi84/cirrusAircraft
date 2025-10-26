@@ -93,7 +93,7 @@ async waitForFinalStats(timeout = 10000, interval = 100) {
             await container.scrollIntoViewIfNeeded();
 
             // Grab the numeric value from <span data-name="stat">
-            const text = (await container.locator('span[data-name="stat"]').innerText())
+            const text = (await this.statValue(container).innerText())
                 .trim()
                 .replace(/,/g, ''); // remove commas
 
